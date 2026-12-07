@@ -1,4 +1,6 @@
-Import-Module '.\Atlassian.Bitbucket.Tools.psm1' -Force
+BeforeAll {
+    Import-Module "$PSScriptRoot/../../Atlassian.Bitbucket.Tools.psm1" -Force
+}
 
 Describe 'Compare-CustomObject' {
     Context 'Correctly compares basic objects' {
@@ -8,7 +10,7 @@ Describe 'Compare-CustomObject' {
 
             $object2 = [PSCustomObject]@{
             }
-            Compare-CustomObject $object1 $object2 | should be $true
+            Compare-CustomObject $object1 $object2 | Should -Be $true
         }
 
         It 'Empty Reference Object' {
@@ -18,7 +20,7 @@ Describe 'Compare-CustomObject' {
             $object2 = [PSCustomObject]@{
                 Property1 = 'Value'
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
 
         It 'Empty Difference Object' {
@@ -28,7 +30,7 @@ Describe 'Compare-CustomObject' {
 
             $object2 = [PSCustomObject]@{
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
 
         It 'Equal Empty Properties' {
@@ -39,7 +41,7 @@ Describe 'Compare-CustomObject' {
             $object2 = [PSCustomObject]@{
                 Property1 = $null
             }
-            Compare-CustomObject $object1 $object2 | should be $true
+            Compare-CustomObject $object1 $object2 | Should -Be $true
         }
 
         It 'Empty Reference Properties' {
@@ -50,7 +52,7 @@ Describe 'Compare-CustomObject' {
             $object2 = [PSCustomObject]@{
                 Property1 = 'Value'
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
 
         It 'Empty Difference Properties' {
@@ -61,7 +63,7 @@ Describe 'Compare-CustomObject' {
             $object2 = [PSCustomObject]@{
                 Property1 = $null
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
         
         It 'With a single matching note property' {
@@ -72,7 +74,7 @@ Describe 'Compare-CustomObject' {
             $object2 = [PSCustomObject]@{
                 Property1 = 'Value'
             }
-            Compare-CustomObject $object1 $object2 | should be $true
+            Compare-CustomObject $object1 $object2 | Should -Be $true
         }
 
         It 'With a single non matching note property' {
@@ -83,7 +85,7 @@ Describe 'Compare-CustomObject' {
             $object2 = [PSCustomObject]@{
                 Property1 = 'Value1'
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
 
         It 'With multiple matching note properties' {
@@ -98,7 +100,7 @@ Describe 'Compare-CustomObject' {
                 Property2 = 'Value2'
                 Property3 = 'Value3'
             }
-            Compare-CustomObject $object1 $object2 | should be $true
+            Compare-CustomObject $object1 $object2 | Should -Be $true
         }
 
         It 'With multiple non matching note properties' {
@@ -113,7 +115,7 @@ Describe 'Compare-CustomObject' {
                 Property2 = 'Value'
                 Property3 = 'Value3'
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
 
         It 'With missing note properties' {
@@ -127,7 +129,7 @@ Describe 'Compare-CustomObject' {
                 Property1 = 'Value1'
                 Property2 = 'Value2'
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
         
         It 'With extra note properties' {
@@ -141,7 +143,7 @@ Describe 'Compare-CustomObject' {
                 Property2 = 'Value2'
                 Property3 = 'Value3'
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
 
         It 'With different note properties' {
@@ -156,7 +158,7 @@ Describe 'Compare-CustomObject' {
                 Property2 = 'Value2'
                 Property3 = 'Value3'
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
 
         It 'With different ordered note properties' {
@@ -171,7 +173,7 @@ Describe 'Compare-CustomObject' {
                 Property3 = 'Value3'
                 Property2 = 'Value2'
             }
-            Compare-CustomObject $object1 $object2 | should be $true
+            Compare-CustomObject $object1 $object2 | Should -Be $true
         }
     }
 }

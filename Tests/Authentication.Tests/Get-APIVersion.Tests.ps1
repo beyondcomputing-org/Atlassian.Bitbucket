@@ -9,7 +9,10 @@ Describe "Get API Version" {
     }
 
     Context 'Get overridden API Version' {
-        $Version = "1.0"
+        BeforeAll {
+            $Version = "1.0"
+        }
+
         It "Returns an override value" {
             $expected = [BitbucketSettings]::new($Version)
             $expected.API_VERSION | should -BeExactly "$Version"
