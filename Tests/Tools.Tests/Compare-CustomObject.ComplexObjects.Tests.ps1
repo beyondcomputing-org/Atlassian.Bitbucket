@@ -1,4 +1,6 @@
-Import-Module '.\Atlassian.Bitbucket.Tools.psm1' -Force
+BeforeAll {
+    Import-Module "$PSScriptRoot/../../Atlassian.Bitbucket.Tools.psm1" -Force
+}
 
 Describe 'Compare-CustomObject' {
     Context 'Correctly compares complex objects' {
@@ -16,7 +18,7 @@ Describe 'Compare-CustomObject' {
                     Property2 = 'Value2'
                 }
             }
-            Compare-CustomObject $object1 $object2 | should be $true
+            Compare-CustomObject $object1 $object2 | Should -Be $true
         }
 
         It 'Non Equal nested objects' {
@@ -33,7 +35,7 @@ Describe 'Compare-CustomObject' {
                     Property2 = 'Value1'
                 }
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
 
         It 'Equal nested arrays' {
@@ -58,7 +60,7 @@ Describe 'Compare-CustomObject' {
                     )      
                 }
             }
-            Compare-CustomObject $object1 $object2 | should be $true
+            Compare-CustomObject $object1 $object2 | Should -Be $true
         }
 
         It 'Non Equal nested arrays' {
@@ -83,7 +85,7 @@ Describe 'Compare-CustomObject' {
                     )      
                 }
             }
-            Compare-CustomObject $object1 $object2 | should be $false
+            Compare-CustomObject $object1 $object2 | Should -Be $false
         }
     }
 }
